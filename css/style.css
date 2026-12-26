@@ -1,6 +1,7 @@
 :root {
     --roxo: #764ba2;
     --azul: #667eea; 
+    --azul-rgb: 102, 126, 234;
     --gradiente: linear-gradient(135deg, var(--azul) 0%, var(--roxo) 100%);
     --cor-texto: #333;
     --cor-texto-weak: #8987a2;
@@ -112,6 +113,7 @@ h2, h3 {
     border: transparent;
     padding: 5px;
     appearance: unset;
+    transition: transform 0.3s ease;
 }
 
 .theme-change_button:hover {
@@ -190,6 +192,7 @@ nav button[data-lang]:hover {
     padding: 30px;
     font-size: 16px;
     border-left: 5px solid var(--accent);
+    box-shadow: 0 6px rgb(var(--azul-rgb), 0.3);
 }
 
 
@@ -213,6 +216,7 @@ nav button[data-lang]:hover {
     border-left: 4px solid var(--azul);
     width: 100%;
     box-sizing: border-box;
+    box-shadow: 0 6px rgb(var(--azul-rgb), 0.3);
 }
 
 .botoes_projeto {
@@ -276,9 +280,11 @@ nav button[data-lang]:hover {
 }
 
 .projeto-informacoes p,
-.projeto-informacoes ol {
+.projeto-informacoes ul {
     text-align: left;
     width: 100%;
+    list-style: none;
+    list-style-type: "★ ";
 }
 
 .projeto h3 {
@@ -286,7 +292,7 @@ nav button[data-lang]:hover {
     margin-bottom: 10px;
 }
 
-.projeto a {
+.projeto a:not(.btn-link){
     font-weight: bold;
     transition: color 0.3s, background 0.3s ease;
     
@@ -309,7 +315,7 @@ ol, ul {
 .btn-link {
     display: inline-flex;
     background: var(--azul);
-    transition: background 0.3s ease;
+    transition: transform 0.3s ease, background 0.3s ease;
     color: white;
     padding: 10px 20px;
     border-radius: 5px;
@@ -320,6 +326,7 @@ ol, ul {
 
 .btn-link:hover {
     background: var(--accent-hover);
+    transform: scale(1.05);
 }
 
 .skills_lista {
@@ -339,6 +346,8 @@ ol, ul {
     
     border: 2px solid var(--azul);
     border-radius: 15px;
+
+    box-shadow: 0 6px rgb(var(--azul-rgb), 0.3);
     
 }
 
@@ -349,6 +358,7 @@ ol, ul {
 .skill_card .linguagem_nivel {
     font-size: 11px;
 }
+
 
 /* Responsivo - Mobile */
 @media (max-width: 768px) {
@@ -410,7 +420,7 @@ ol, ul {
     border: none;
     color: white;
     background: var(--accent);
-    transition: background 0.3s;
+    transition: background 0.3s ease, transform 0.3s ease;
     font-weight: bold;
     cursor: pointer;
     border-radius: 6px;
@@ -419,6 +429,8 @@ ol, ul {
 
 #FormularioContato button:hover {
     background: var(--accent-hover);
+    transform: scale(1.05);
+
 }
 
 #FormularioContato input, #FormularioContato textarea{
